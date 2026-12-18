@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>北国之春-哔哩哔哩_bilibili 搜索 · 信息架构改进版</title>
+<meta name="description" content="信息架构课程第二次个人作业：B站搜索结果页改进演示（普适意图分流 / 多维数据标记 / 面包屑与专注模式 / 真实B站衔接）">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fb7299' d='M6.5 5.6h11A4.5 4.5 0 0 1 22 10.1v7.4a4.5 4.5 0 0 1-4.5 4.5h-11A4.5 4.5 0 0 1 2 17.5v-7.4a4.5 4.5 0 0 1 4.5-4.5Z'/%3E%3C/svg%3E">
+</head>
+<body data-page="search">
+<header class="site-header" id="site-header"></header>
+<div style="height:var(--header-h)"></div>
+
+<main class="container">
+  <div class="crumb-bar"><div class="crumb-in" id="crumbBar"></div></div>
+
+  <section class="intent-card" aria-label="搜索意图分流">
+    <div class="intent-head"><svg class="ic"><use href="#i-sparkle"/></svg>猜你想找 · 按内容含义分流</div>
+    <div class="intent-tabs" id="intentTabs" role="tablist" aria-label="内容类型意图"></div>
+    <div class="polysemy-banner" id="polyBanner" role="note"></div>
+  </section>
+
+  <div class="search-layout" id="searchLayout">
+    <div class="search-main">
+      <div class="result-toolbar">
+        <div id="sortPills" style="display:flex;gap:4px" role="group" aria-label="排序方式"></div>
+        <select class="dur-select" id="durSelect" aria-label="时长筛选">
+          <option value="all">全部时长</option>
+          <option value="short">短于 5 分钟</option>
+          <option value="mid">5 - 20 分钟</option>
+          <option value="long">长于 20 分钟</option>
+        </select>
+        <span class="result-count" id="resultCount"></span>
+        <span id="searchBadge"></span>
+        <label class="switch-wrap" title="与首页、播放页共享偏好"><input type="checkbox" id="metricsToggle"><span class="switch"></span>多维数据标记</label>
+      </div>
+      <div class="result-list" id="resultList"></div>
+      <div class="load-more-wrap" id="loadMoreWrap"></div>
+    </div>
+
+    <aside class="search-side" aria-label="情境导航">
+      <div class="side-card">
+        <div class="side-head"><svg class="ic"><use href="#i-eye"/></svg>浏览偏好
+          <label class="switch-wrap"><input type="checkbox" id="focusToggle"><span class="switch"></span>专注模式</label>
+        </div>
+        <p class="side-hint" id="focusHint"></p>
+      </div>
+      <div class="side-card">
+        <div class="side-head"><svg class="ic"><use href="#i-search"/></svg>相关标签</div>
+        <p class="side-hint" id="relatedHint">来自 UP 主标签 · 点击按标签筛选结果</p>
+        <div class="related-list" id="relatedList"></div>
+      </div>
+      <div class="side-card">
+        <div class="side-head"><svg class="ic"><use href="#i-sparkle"/></svg>相关搜索 · B站建议</div>
+        <p class="side-hint">真实搜索建议词 · 点击直达该词检索</p>
+        <div class="related-list" id="suggestList"></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<button class="focus-fab" id="focusFab"><svg class="ic"><use href="#i-eye"/></svg>展开相关搜索</button>
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/js/live-data.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/classify.js"></script>
+<script src="assets/js/net.js"></script>
+<script src="assets/js/shared.js"></script>
+<script src="assets/js/search.js"></script>
+</body>
+</html>

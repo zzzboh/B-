@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>视频播放 · 信息架构改进版</title>
+<meta name="description" content="信息架构课程第二次个人作业：B站视频播放页改进演示（面包屑回链 / 专注模式 / 多维数据标记 / 真实播放器与站外衔接）">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fb7299' d='M6.5 5.6h11A4.5 4.5 0 0 1 22 10.1v7.4a4.5 4.5 0 0 1-4.5 4.5h-11A4.5 4.5 0 0 1 2 17.5v-7.4a4.5 4.5 0 0 1 4.5-4.5Z'/%3E%3C/svg%3E">
+</head>
+<body data-page="video">
+<header class="site-header" id="site-header"></header>
+<div style="height:var(--header-h)"></div>
+
+<main class="container">
+  <div class="crumb-bar"><div class="crumb-in" id="crumbBar"></div></div>
+
+  <div class="video-layout" id="videoLayout">
+    <div class="video-main">
+      <div class="player-card">
+        <div class="player-wrap" id="playerWrap"></div>
+        <div class="player-controls" id="pcBar" hidden></div>
+        <div class="player-bar">
+          <span id="videoBadge"></span>
+          <span class="head-spacer"></span>
+          <button class="ghost-btn" id="wlBtn"></button>
+          <button class="ghost-btn" id="shareBtn"></button>
+          <a class="ghost-btn out-btn" id="outBtn" target="_blank" rel="noopener"></a>
+        </div>
+      </div>
+
+      <h1 class="video-title" id="videoTitle"></h1>
+      <div class="video-meta" id="videoMeta"></div>
+
+      <div class="dm-send-bar" id="dmSendBar"></div>
+      <div class="video-actions" id="videoActions"></div>
+
+      <div class="video-desc" id="videoDesc"></div>
+      <div class="video-tags" id="videoTags"></div>
+
+      <section class="comment-card" aria-label="评论">
+        <div class="side-head"><svg class="ic"><use href="#i-msg"/></svg>评论 <span class="crumb-count" id="commentCount"></span></div>
+        <div id="commentList"></div>
+      </section>
+    </div>
+
+    <aside class="video-side" aria-label="UP主与相关推荐">
+      <div class="up-card" id="upCard"></div>
+      <div class="side-card">
+        <div class="side-head"><svg class="ic"><use href="#i-eye"/></svg>浏览偏好
+          <label class="switch-wrap"><input type="checkbox" id="focusToggle"><span class="switch"></span>专注模式</label>
+        </div>
+        <p class="side-hint" id="focusHint"></p>
+      </div>
+      <div class="side-card">
+        <div class="side-head"><svg class="ic"><use href="#i-sparkle"/></svg>相关推荐</div>
+        <p class="side-hint">来自B站真实相关推荐 · 点击继续站内改进版播放</p>
+        <div class="rv-list" id="rvList"></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<button class="focus-fab" id="focusFab"><svg class="ic"><use href="#i-eye"/></svg>展开相关推荐</button>
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/js/live-data.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/classify.js"></script>
+<script src="assets/js/net.js"></script>
+<script src="assets/js/shared.js"></script>
+<script src="assets/js/video.js"></script>
+</body>
+</html>

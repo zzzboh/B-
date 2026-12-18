@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>哔哩哔哩 (゜-゜)つロ 干杯~-bilibili 首页 · 信息架构改进版</title>
+<meta name="description" content="信息架构课程第二次个人作业：B站首页改进演示（频道定位提示 / 多维数据标记 / 面包屑导航 / 真实B站衔接）">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fb7299' d='M6.5 5.6h11A4.5 4.5 0 0 1 22 10.1v7.4a4.5 4.5 0 0 1-4.5 4.5h-11A4.5 4.5 0 0 1 2 17.5v-7.4a4.5 4.5 0 0 1 4.5-4.5Z'/%3E%3C/svg%3E">
+</head>
+<body data-page="home">
+<div class="home-wash" aria-hidden="true"></div>
+<header class="site-header" id="site-header"></header>
+<div style="height:var(--header-h)" aria-hidden="true"></div>
+
+<div class="channel-bar">
+  <div class="channel-in">
+    <div class="channel-quick">
+      <button class="quick-item" id="quickDyn"><span class="quick-dot dyn"><svg class="ic"><use href="#i-bolt"/></svg></span>动态</button>
+      <button class="quick-item" id="quickHot"><span class="quick-dot hot"><svg class="ic"><use href="#i-fire"/></svg></span>热门</button>
+    </div>
+    <div class="channel-left">
+      <div class="channel-grid" id="channelScroll" role="tablist" aria-label="频道分区"></div>
+      <div class="channel-more-panel" id="channelMorePanel" hidden></div>
+    </div>
+    <div class="channel-right" id="channelRight"></div>
+  </div>
+</div>
+<div class="channel-tip" id="channelTip" role="tooltip"></div>
+
+<main class="container">
+  <div class="crumb-bar"><div class="crumb-in" id="crumbBar"></div></div>
+
+  <section class="home-top" aria-label="轮播与精选">
+    <div class="carousel" id="carousel" aria-label="公告轮播">
+      <div class="carousel-track" id="carouselTrack"></div>
+      <div class="carousel-mask" aria-hidden="true"></div>
+      <a class="carousel-title" id="carouselTitle" href="#" target="_blank" rel="noopener"><span class="carousel-tag" id="carouselTag"></span><span id="carouselText"></span></a>
+      <div class="carousel-dots" id="carouselDots"></div>
+      <div class="carousel-arrows">
+        <button id="carPrev" aria-label="上一张"><svg class="ic"><use href="#i-chevL"/></svg></button>
+        <button id="carNext" aria-label="下一张"><svg class="ic"><use href="#i-chevR"/></svg></button>
+      </div>
+    </div>
+    <div class="top-grid" id="topGrid"></div>
+  </section>
+
+  <section class="feed-section" id="feedSection">
+    <div class="section-head">
+      <h2 class="section-title"><svg class="ic"><use href="#i-sparkle"/></svg>为你推荐</h2>
+      <span class="section-sub" id="feedCount"></span>
+      <span id="feedBadge"></span>
+      <span class="head-spacer"></span>
+      <label class="switch-wrap" title="变动②：在原版播放/弹幕之外补充点赞与收藏标记">
+        <input type="checkbox" id="metricsToggle" checked>
+        <span class="switch"></span>多维数据标记
+      </label>
+      <button class="ghost-btn" id="refreshBtn"><svg class="ic"><use href="#i-refresh"/></svg>换一换</button>
+    </div>
+    <div class="feed-grid" id="feedGrid"></div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/js/live-data.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/classify.js"></script>
+<script src="assets/js/net.js"></script>
+<script src="assets/js/shared.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>
